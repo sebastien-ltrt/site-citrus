@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:lecitrusdinard.fr)",
+      "Bash(npm create:*)",
+      "mcp__claude_ai_Cloudflare_Developer_Platform__accounts_list",
+      "mcp__claude_ai_Cloudflare_Developer_Platform__set_active_account",
+      "Bash(wrangler --version)",
+      "Bash(npx wrangler:*)",
+      "Bash(wrangler deploy:*)",
+      "Bash(CLOUDFLARE_API_TOKEN=cfat_Wyw6VzkvtvAjHIdEwDIDL0F4ScDOKbHtBecPWZkxe6dc2cec npx wrangler deploy)"
+    ]
+  }
+}

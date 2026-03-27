@@ -1,0 +1,229 @@
+.reservation {
+  position: relative;
+  padding: 6rem 0;
+  background: var(--dark);
+}
+
+.reservation__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.reservation__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reservation__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17,16,16,0.95) 0%, rgba(17,16,16,0.8) 100%);
+}
+
+.reservation__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* Info side */
+.reservation__title {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.reservation__desc {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.reservation__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.9375rem;
+  transition: color var(--transition);
+  text-decoration: none;
+}
+
+a.contact-row:hover { color: var(--gold); }
+
+.contact-row__icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+a.contact-row:hover .contact-row__icon {
+  background: rgba(201,168,76,0.22);
+}
+
+/* Form */
+.reservation__form-wrap {
+  background: rgba(28,27,26,0.85);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.res-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.res-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.res-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.res-form__group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+}
+
+.res-form__group input,
+.res-form__group select,
+.res-form__group textarea {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  color: var(--white);
+  padding: 0.7rem 0.875rem;
+  outline: none;
+  transition: border-color var(--transition);
+  width: 100%;
+}
+
+.res-form__group input::placeholder,
+.res-form__group textarea::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.res-form__group select option {
+  background: var(--dark-2);
+  color: var(--white);
+}
+
+.res-form__group input:focus,
+.res-form__group select:focus,
+.res-form__group textarea:focus {
+  border-color: var(--gold);
+}
+
+.res-form__group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Checkbox */
+.res-form__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.res-form__checkbox input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+
+.res-form__checkbox span {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+.res-form__note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+}
+
+.res-form__error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Success state */
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+}
+
+.form-success__icon {
+  width: 56px;
+  height: 56px;
+  background: var(--gold);
+  color: var(--dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.form-success h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.form-success p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 900px) {
+  .reservation__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .res-form__row { grid-template-columns: 1fr; }
+  .reservation__form-wrap { padding: 1.5rem; }
+}
